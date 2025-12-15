@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lab Pentest - SQL Injection</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">LP</div>
+        <div class="brand-text">
+          <div class="brand-title">Lab Pentest</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-btn" href="index.html">Home</a>
+        <a class="nav-btn active" href="web-pen.html" aria-current="page">Web Penetrasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="web-pen-layout">
+
+      <!-- Sidebar -->
+      <aside class="web-sidebar" aria-label="Web Penetrasi sidebar">
+        <div class="ws-header">Web Penetrasi</div>
+        <ul class="ws-nav" role="navigation" aria-label="Pilihan modul web">
+          <li>
+            <a class="ws-link active-ws" href="web-pen-sqli.html">Sql Injection</a>
+          </li>
+          <li>
+            <a class="ws-link" href="web-pen-xss.html">Xss</a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Content -->
+      <section class="web-main" role="main" aria-label="SQL Injection content">
+
+        <!-- Bar abu-abu "Web Penetrasi" -->
+        <div class="sqli-header-bar">
+          Web Penetrasi
+        </div>
+
+        <!-- Judul -->
+        <h2 class="wp-title">SQL Injection</h2>
+
+        <!-- Dua kolom: step by step & worksheet -->
+        <div class="sqli-layout">
+
+          <!-- KIRI: STEP BY STEP -->
+          <section class="sqli-card sqli-steps">
+            <h3 class="sqli-subtitle">Step by Step</h3>
+            <ol class="sqli-steps-list">
+              <li>
+                <strong>Identifikasi target.</strong>
+                <p>Buka halaman latihan SQL Injection dan amati form input (misalnya form login atau pencarian).</p>
+              </li>
+              <li>
+                <strong>Uji input normal.</strong>
+                <p>Masukkan data yang wajar (misalnya <code>admin</code> / <code>1234</code>) untuk melihat perilaku normal aplikasi.</p>
+              </li>
+              <li>
+                <strong>Masukkan karakter khusus.</strong>
+                <p>Coba tambahkan tanda petik tunggal <code>'</code> dan perhatikan apakah muncul pesan error SQL.</p>
+              </li>
+              <li>
+                <strong>Coba payload sederhana.</strong>
+                <p>Gunakan payload seperti <code>' OR '1'='1</code> untuk melihat apakah autentikasi dapat dilewati.</p>
+              </li>
+              <li>
+                <strong>Catat hasil &amp; mitigasi.</strong>
+                <p>Tulis hasil pengujian dan cara pencegahan (prepared statement, validasi input, pembatasan hak akses, dll.).</p>
+              </li>
+            </ol>
+          </section>
+
+          <!-- KANAN: WORKSHEET -->
+          <section class="sqli-card sqli-worksheet">
+            <h3 class="sqli-subtitle">Worksheet</h3>
+
+            <div class="sqli-field-group">
+              <label class="sqli-label">Tujuan latihan</label>
+              <textarea class="sqli-textarea" rows="2"
+                placeholder="Contoh: Mengidentifikasi dan mengeksploitasi celah SQL Injection pada form login."></textarea>
+            </div>
+
+            <div class="sqli-field-group">
+              <label class="sqli-label">URL / halaman yang diuji</label>
+              <input class="sqli-input" type="text"
+                placeholder="Contoh: /modules/sqli-basic.html" />
+            </div>
+
+            <div class="sqli-field-group">
+              <label class="sqli-label">Payload yang dicoba</label>
+              <textarea class="sqli-textarea" rows="3"
+                placeholder="Contoh:
+' OR '1'='1 --
+' OR 'a'='a
+admin'--"></textarea>
+            </div>
+
+            <div class="sqli-field-group">
+              <label class="sqli-label">Hasil pengujian</label>
+              <textarea class="sqli-textarea" rows="3"
+                placeholder="Contoh: Login berhasil tanpa kredensial valid, data user tampil, dll."></textarea>
+            </div>
+
+            <div class="sqli-field-group">
+              <label class="sqli-label">Catatan mitigasi</label>
+              <textarea class="sqli-textarea" rows="3"
+                placeholder="Contoh: Gunakan prepared statement, escape karakter khusus, validasi input."></textarea>
+            </div>
+
+            <div class="sqli-actions">
+              <a class="sqli-open-lab" href="modules/sqli.html" target="_blank" rel="noopener">
+                Buka halaman latihan SQL Injection
+              </a>
+              <a class="big-btn sqli-back-btn" href="web-pen.html">
+                Kembali ke Web Penetrasi
+              </a>
+            </div>
+          </section>
+
+        </div><!-- /.sqli-layout -->
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <small>Lab Pentest • Hanya untuk tujuan edukasi</small>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lab Pentest - SQL Injection</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">LP</div>
+        <div class="brand-text">
+          <div class="brand-title">Lab Pentest</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-btn" href="index.html">Home</a>
+        <a class="nav-btn active" href="web-pen.html" aria-current="page">Web Penetrasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="web-pen-layout">
+
+      <!-- Sidebar -->
+      <aside class="web-sidebar" aria-label="Web Penetrasi sidebar">
+        <div class="ws-header">Web Penetrasi</div>
+        <ul class="ws-nav" role="navigation" aria-label="Pilihan modul web">
+          <li>
+            <a class="ws-link active-ws" href="web-pen-sqli.html">Sql Injection</a>
+          </li>
+          <li>
+            <a class="ws-link" href="web-pen-xss.html">Xss</a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Content -->
+      <section class="web-main" role="main" aria-label="SQL Injection content">
+
+        <!-- Bar abu-abu "Web Penetrasi" -->
+        <div class="sqli-header-bar">
+          Web Penetrasi
+        </div>
+
+        <!-- Judul -->
+        <h2 class="wp-title">SQL Injection</h2>
+
+        <!-- Dua kolom: step by step & worksheet -->
+        <div class="sqli-layout">
+
+          <!-- KIRI: STEP BY STEP (dengan level Low / Medium / High) -->
+          <section class="sqli-card sqli-steps">
+            <h3 class="sqli-subtitle">Step by Step</h3>
+
+            <!-- Pemilih level -->
+            <div class="sqli-level-switcher" aria-label="Pilih level latihan SQL Injection">
+              <button type="button" class="level-pill active-level" data-level="low">Low</button>
+              <button type="button" class="level-pill" data-level="medium">Medium</button>
+              <button type="button" class="level-pill" data-level="high">High</button>
+            </div>
+
+            <!-- STEP: LEVEL LOW -->
+            <ol class="sqli-steps-list sqli-steps-level" id="steps-low">
+              <li>
+                <strong>Buka halaman latihan.</strong>
+                <p>
+                  Klik tombol <em>“Buka halaman latihan SQL Injection”</em> di sebelah kanan
+                  untuk membuka halaman lab (level Low).
+                </p>
+              </li>
+              <li>
+                <strong>Amati form yang tersedia.</strong>
+                <p>
+                  Biasanya terdapat form sederhana (misalnya input <code>ID</code> atau <code>Username</code>)
+                  yang akan mengirimkan nilai tersebut ke query SQL di server.
+                </p>
+              </li>
+              <li>
+                <strong>Coba input normal terlebih dahulu.</strong>
+                <p>
+                  Masukkan nilai yang wajar, misal <code>1</code> atau <code>2</code>, lalu klik <em>Submit</em>.
+                  Perhatikan bagaimana data ditampilkan (data user / hasil pencarian).
+                </p>
+              </li>
+              <li>
+                <strong>Uji dengan karakter khusus.</strong>
+                <p>
+                  Masukkan nilai seperti <code>1'</code> lalu kirim.
+                  Jika aplikasi rentan, sering muncul pesan error database
+                  (misalnya error sintaks SQL).
+                </p>
+              </li>
+              <li>
+                <strong>Coba payload SQL Injection dasar.</strong>
+                <p>
+                  Masukkan payload seperti:
+                  <br>
+                  <code>1' OR '1'='1</code><br>
+                  atau<br>
+                  <code>' OR '1'='1 --</code>
+                  <br><br>
+                  Perhatikan apakah aplikasi menampilkan semua data user atau melewati proses validasi.
+                </p>
+              </li>
+              <li>
+                <strong>Catat hasil dan risiko.</strong>
+                <p>
+                  Tuliskan apa yang terjadi ketika payload dimasukkan:
+                  apakah data sensitif muncul, apakah autentikasi bisa dilewati, dsb.
+                  Ini akan membantu dalam analisis laporan.
+                </p>
+              </li>
+            </ol>
+
+            <!-- STEP: LEVEL MEDIUM -->
+            <ol class="sqli-steps-list sqli-steps-level" id="steps-medium" hidden>
+              <li>
+                <strong>Buka halaman latihan dengan level Medium.</strong>
+                <p>
+                  Pastikan level keamanan lab diset ke <strong>Medium</strong> (jika ada pengaturan security level),
+                  lalu buka halaman SQL Injection yang sama.
+                </p>
+              </li>
+              <li>
+                <strong>Uji input normal.</strong>
+                <p>
+                  Masukkan nilai wajar seperti <code>1</code> dan <code>2</code>,
+                  pastikan aplikasi masih berfungsi normal (data tampil sesuai input).
+                </p>
+              </li>
+              <li>
+                <strong>Coba payload sederhana yang digunakan di Low.</strong>
+                <p>
+                  Masukkan payload seperti <code>1' OR '1'='1</code> atau <code>' OR '1'='1 --</code>.
+                  Pada level Medium, seringkali ada sedikit filter sehingga tidak langsung berhasil.
+                </p>
+              </li>
+              <li>
+                <strong>Perhatikan pesan error atau respon.</strong>
+                <p>
+                  Jika muncul error yang berbeda, atau input seperti tanda petik dihapus,
+                  catat bagaimana aplikasi memproses input tersebut.
+                </p>
+              </li>
+              <li>
+                <strong>Sesuaikan payload.</strong>
+                <p>
+                  Coba variasi payload lain, misalnya:
+                  <br>
+                  <code>1 OR 1=1</code><br>
+                  atau<br>
+                  <code>1' OR 1=1 --</code>
+                  <br><br>
+                  Ide utamanya tetap sama: mencoba mengubah logika query agar mengembalikan
+                  lebih banyak data dari yang seharusnya.
+                </p>
+              </li>
+              <li>
+                <strong>Bandingkan dengan level Low.</strong>
+                <p>
+                  Tuliskan perbedaan antara level Low dan Medium:
+                  apakah filter input mulai diterapkan, apakah error lebih sedikit terlihat, dsb.
+                </p>
+              </li>
+            </ol>
+
+            <!-- STEP: LEVEL HIGH -->
+            <ol class="sqli-steps-list sqli-steps-level" id="steps-high" hidden>
+              <li>
+                <strong>Buka halaman latihan dengan level High.</strong>
+                <p>
+                  Aktifkan level keamanan <strong>High</strong> pada lab (jika ada),
+                  kemudian buka kembali halaman SQL Injection.
+                  Pada level ini, biasanya input sudah difilter lebih ketat.
+                </p>
+              </li>
+              <li>
+                <strong>Uji input wajar & catat respon.</strong>
+                <p>
+                  Masukkan beberapa nilai normal dan pastikan aplikasi tetap berjalan baik.
+                  Perhatikan bagaimana aplikasi menampilkan data tanpa error.
+                </p>
+              </li>
+              <li>
+                <strong>Coba payload dasar lagi.</strong>
+                <p>
+                  Uji kembali payload yang digunakan di level Low dan Medium.
+                  Pada level High, idealnya payload ini sudah tidak berfungsi,
+                  dan tidak ada pesan error SQL yang bocor ke pengguna.
+                </p>
+              </li>
+              <li>
+                <strong>Analisis proteksi.</strong>
+                <p>
+                  Amati apakah:
+                  <br>- karakter tertentu dihapus,
+                  <br>- input dibatasi hanya angka,
+                  <br>- atau kueri menggunakan mekanisme lain seperti prepared statement.
+                </p>
+              </li>
+              <li>
+                <strong>Uji beberapa variasi input.</strong>
+                <p>
+                  Coba beberapa variasi input yang masih "masuk akal"
+                  (misalnya kombinasi angka dan simbol sederhana) untuk memastikan
+                  bahwa proteksi konsisten dan tidak mudah dilewati.
+                </p>
+              </li>
+              <li>
+                <strong>Catat mitigasi yang ideal.</strong>
+                <p>
+                  Di laporan, jelaskan bahwa pada level High seharusnya:
+                  <br>- input divalidasi dengan ketat,
+                  <br>- query menggunakan prepared statement / parameterized query,
+                  <br>- dan pesan error internal tidak ditampilkan langsung ke pengguna.
+                </p>
+              </li>
+            </ol>
+          </section>
+
+          <!-- KANAN: WORKSHEET -->
+          <section class="sqli-card sqli-worksheet">
+            <h3 class="sqli-subtitle">Worksheet</h3>
+
+            <div class="sqli-field-group">
+              <label class="sqli-label">Level yang diuji</label>
+              <input class="sqli-input" id="current-level" type="text"
+                     value="Low" readonly />
+            </div>
+
+            <div class="sqli-field-group">
+              <label class="sqli-label">Tujuan latihan</label>
+              <textarea class="sqli-textarea" rows="2"
+                placeholder="Contoh: Mengidentifikasi dan mengeksploitasi celah SQL Injection pada form login untuk masing-masing level keamanan."></textarea>
+            </div>
+
+            <div class="sqli-field-group">
+              <label class="sqli-label">URL / halaman yang diuji</label>
+              <input class="sqli-input" type="text"
+                placeholder="Contoh: /modules/sqli-low.php, /modules/sqli-medium.php, /modules/sqli-high.php" />
+            </div>
+
+            <div class="sqli-field-group">
+              <label class="sqli-label">Payload yang dicoba</label>
+              <textarea class="sqli-textarea" rows="3"
+                placeholder="Tulis payload yang Anda gunakan pada setiap level, misalnya:
+Low   : ' OR '1'='1 --
+Medium: 1 OR 1=1
+High  : (catat jika tidak ada payload yang berhasil)"></textarea>
+            </div>
+
+            <div class="sqli-field-group">
+              <label class="sqli-label">Hasil pengujian</label>
+              <textarea class="sqli-textarea" rows="3"
+                placeholder="Contoh: 
+Low   : Payload berhasil menampilkan semua data user.
+Medium: Sebagian payload masih berhasil, error SQL berkurang.
+High  : Payload tidak berpengaruh, tidak ada error SQL yang tampil."></textarea>
+            </div>
+
+            <div class="sqli-field-group">
+              <label class="sqli-label">Catatan mitigasi</label>
+              <textarea class="sqli-textarea" rows="3"
+                placeholder="Contoh:
+- Gunakan prepared statement / parameterized query.
+- Batasi input hanya karakter yang diizinkan.
+- Jangan menampilkan pesan error database ke pengguna."></textarea>
+            </div>
+
+            <div class="sqli-actions">
+              <a class="sqli-open-lab" href="modules/sqli.html" target="_blank" rel="noopener">
+                Buka halaman latihan SQL Injection
+              </a>
+              <a class="big-btn sqli-back-btn" href="web-pen.html">
+                Kembali ke Web Penetrasi
+              </a>
+            </div>
+          </section>
+
+        </div><!-- /.sqli-layout -->
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <small>Lab Pentest • Hanya untuk tujuan edukasi</small>
+  </footer>
+
+  <!-- SCRIPT: switch level Low / Medium / High -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const levelButtons = document.querySelectorAll('.level-pill');
+      const levels = {
+        low: document.getElementById('steps-low'),
+        medium: document.getElementById('steps-medium'),
+        high: document.getElementById('steps-high')
+      };
+      const currentLevelInput = document.getElementById('current-level');
+
+      function setLevel(level) {
+        // switch step list
+        Object.keys(levels).forEach(lvl => {
+          if (levels[lvl]) {
+            levels[lvl].hidden = (lvl !== level);
+          }
+        });
+
+        // update tombol aktif
+        levelButtons.forEach(btn => {
+          btn.classList.toggle('active-level', btn.dataset.level === level);
+        });
+
+        // update field level di worksheet
+        if (currentLevelInput) {
+          const label = level.charAt(0).toUpperCase() + level.slice(1);
+          currentLevelInput.value = label;
+        }
+      }
+
+      levelButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const level = btn.dataset.level;
+          setLevel(level);
+        });
+      });
+
+      // set default Low
+      setLevel('low');
+    });
+  </script>
+
+</body>
+</html>

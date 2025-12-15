@@ -1,0 +1,330 @@
+/* Palet warna */
+:root{
+  --primary: #0B69FF;
+  --secondary: #0FC76B;
+  --bg: #F6F9FF;
+  --accent: #0B2545;
+  --muted: #9aa7c7;
+  --card: #ffffff;
+  --shadow: rgba(11,38,69,0.08);
+  --radius: 12px;
+  --max-width: 980px;
+  --container-pad: 28px;
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: var(--font-sans);
+  background: linear-gradient(180deg, var(--bg) 0%, #FFFFFF 100%);
+  color:var(--accent);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  min-height:100vh;
+  flex-direction:column;
+}
+
+/* Header */
+.site-header{
+  background: #e9edf8;
+  border-bottom: 1px solid rgba(11,38,69,0.06);
+}
+.header-inner{
+  max-width: var(--max-width);
+  margin:0 auto;
+  padding:14px var(--container-pad);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:36px;height:36px;border-radius:8px;
+  background:linear-gradient(135deg,var(--primary), #2e8bff);
+  color:white;display:flex;align-items:center;justify-content:center;
+  font-weight:700;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+.brand-title{font-weight:600;color:var(--accent)}
+
+/* NAVIGATION – seragam di semua halaman */
+.nav{
+  display:flex;
+  gap:12px;
+}
+.nav-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:110px;
+  padding:8px 18px;
+  border-radius:999px;
+  border:1px solid transparent;
+  background:transparent;
+  font-size:14px;
+  font-weight:600;
+  color:var(--accent);
+  cursor:pointer;
+  text-decoration:none; /* kalau nav-btn berupa <a> */
+}
+.nav-btn.active{
+  background:var(--card);
+  border:1px solid rgba(11,38,69,0.06);
+  box-shadow:0 4px 12px rgba(11,38,69,0.08);
+}
+
+/* Main layout */
+.main{
+  flex:1;
+  max-width:var(--max-width);
+  margin:28px auto;
+  padding:0 var(--container-pad);
+  width:100%;
+}
+
+/* Hero */
+.hero{display:flex;justify-content:center}
+.hero-card{
+  width:100%;
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:36px;
+  box-shadow: 0 8px 24px var(--shadow);
+  text-align:center;
+  border:1px solid rgba(11,38,69,0.03);
+}
+.hero-card h1{
+  margin:0 0 14px 0;
+  font-size:34px;
+  color:var(--accent);
+}
+.hero-sub{
+  margin:0 0 22px 0;
+  color:var(--muted);
+  line-height:1.6;
+  max-width:820px;
+  margin-left:auto;margin-right:auto;
+}
+.cta{
+  background:var(--primary);
+  color:white;
+  border: none;
+  padding:12px 22px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow: 0 6px 18px rgba(11,105,255,0.16);
+}
+
+/* Modules page */
+.modules-intro{
+  text-align:center;
+  margin:12px 0 20px 0;
+  color:var(--accent);
+  font-weight:600
+}
+.module-grid{
+  display:grid;
+  gap:20px;
+  grid-template-columns: repeat(3,1fr);
+  align-items:start;
+}
+.module-card{
+  background:#f2f6ff;
+  border-radius:12px;
+  padding:30px 16px;
+  min-height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 6px 16px rgba(11,38,69,0.04);
+  border:1px solid rgba(11,38,69,0.03);
+  cursor:pointer;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.module-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(11,38,69,0.08)
+}
+.module-title{
+  font-weight:700;
+  color:var(--accent);
+  text-align:center
+}
+
+/* Web penetration layout */
+.web-pen-layout{
+  display:flex;
+  gap:40px; /* lebih longgar antara sidebar dan main */
+  align-items:flex-start; /* pastikan sidebar dan konten sejajar dari atas */
+  padding: 12px 0; /* beri ruang atas/bawah untuk keseluruhan area */
+}
+.web-sidebar{
+  width:220px;            /* sedikit lebih lebar agar proporsional */
+  background:#f7f9fc;     /* ringan dan menyatu */
+  border-radius:12px;
+  padding:20px 16px;      /* lebih banyak padding */
+  border:1px solid rgba(11,38,69,0.03);
+  box-shadow: 0 6px 18px rgba(11,38,69,0.04);
+  height:auto;
+}
+.ws-header{
+  font-weight:700;
+  margin-bottom:12px;
+  color:var(--accent);
+}
+.ws-nav{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px; /* jarak antar item lebih besar */
+}
+.ws-link{
+  width:100%;
+  text-align:left;
+  padding:10px 12px;
+  border-radius:8px;
+  background:#ffffff;
+  border:1px solid rgba(11,38,69,0.03);
+  cursor:pointer;
+  font-weight:600;
+  color:var(--accent);
+}
+.ws-link:hover{
+  background: linear-gradient(90deg,#ffffff,#f7f9ff)
+}
+
+/* Main content area: beri padding vertikal agar tertata */
+.web-main{
+  flex:1;
+  background:var(--card);
+  border-radius:12px;
+  padding:32px;           /* lebih lapang di dalam main card */
+  border:1px solid rgba(11,38,69,0.03);
+  min-height:420px;
+  box-shadow: 0 8px 24px rgba(11,38,69,0.04);
+}
+
+/* Judul dan intro */
+.wp-title{
+  text-align:center;
+  margin-top:10px;
+  margin-bottom:8px;
+  color:var(--accent);
+}
+.wp-intro{
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:26px; /* beri ruang sebelum tombol */
+}
+
+/* Tombol besar: batasi lebar dan beri spacing vertikal */
+.wp-actions{
+  display:flex;
+  flex-direction:column;
+  gap:18px;              /* jarak antar tombol */
+  align-items:center;
+  margin-top:6px;
+}
+
+/* Tombol besar lebih proporsional dan terpusat */
+.big-btn{
+  width:56%;
+  max-width:380px;
+  min-width:220px;
+  padding:14px 18px;
+  border-radius:10px;
+  border: none;
+  font-weight:700;
+  background:#eef3fb;
+  color:var(--accent);
+  cursor:pointer;
+  box-shadow: 0 6px 18px rgba(11,38,69,0.03);
+}
+
+/* responsiveness: tetap rapi di layar kecil */
+@media (max-width:900px){
+  .web-pen-layout{ gap:18px; flex-direction:column; }
+  .web-sidebar{ width:100%; padding:16px }
+  .web-main{ padding:20px; min-height:320px }
+  .big-btn{ width:100%; max-width:100% }
+}
+
+/* ============ Link Reset (khusus UI kita) ============ */
+/* Hilangkan underline & samakan warna untuk elemen link yang ditata seperti tombol/card */
+.nav .nav-btn,
+.ws-link,
+.web-main .wp-actions .big-btn,
+.web-main .action-link,
+.module-card {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+/* Jika .ws-link dipakai sebagai <a>, pastikan tampilannya tetap seperti tombol */
+.ws-link {
+  display: block;                 /* jaga lebar penuh sidebar */
+}
+
+/* Card yang berupa <a> tidak mewarisi gaya link default */
+.module-card {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Hover/focus tetap terasa interaktif tanpa underline */
+.nav .nav-btn:hover,
+.nav .nav-btn:focus,
+.ws-link:hover,
+.ws-link:focus,
+.web-main .wp-actions .big-btn:hover,
+.web-main .wp-actions .big-btn:focus,
+.web-main .action-link:hover,
+.web-main .action-link:focus,
+.module-card:hover,
+.module-card:focus {
+  text-decoration: none;
+  outline: none;
+  opacity: 0.97;
+}
+
+/* Aksesibilitas: tampilan fokus yang jelas untuk keyboard users */
+.nav .nav-btn:focus-visible,
+.ws-link:focus-visible,
+.web-main .wp-actions .big-btn:focus-visible,
+.web-main .action-link:focus-visible,
+.module-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ====================== LEVEL SWITCHER SQLI ====================== */
+.sqli-level-switcher{
+  display:flex;
+  gap:8px;
+  margin-bottom:10px;
+}
+
+.level-pill{
+  flex:1;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid rgba(11,38,69,0.15);
+  background:#ffffff;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  text-align:center;
+}
+
+.level-pill.active-level{
+  background:var(--primary);
+  color:#ffffff;
+  border-color:var(--primary);
+  box-shadow:0 4px 12px rgba(11,105,255,0.2);
+}

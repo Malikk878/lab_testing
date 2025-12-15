@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lab Pentest - Edukasi</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Logo & Brand -->
+      <div class="brand">
+        <div class="logo" aria-hidden="true">LP</div>
+        <div class="brand-text">
+          <div class="brand-title">Lab Pentest</div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-btn active" id="nav-home" type="button">Home</button>
+        <button class="nav-btn" id="nav-modules" type="button">Uji penetrasi</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main" id="app">
+
+    <!-- === Hero / Landing Page === -->
+    <section class="hero view" id="view-home" aria-labelledby="hero-title">
+      <div class="hero-card" role="region" aria-label="Hero">
+        <h1 id="hero-title">Selamat Datang!</h1>
+        <p class="hero-sub">
+          Platform edukasi interaktif untuk simulasi uji penetrasi sistem keamanan siber.<br/>
+          Didesain untuk membantu Anda memahami konsep dan teknik keamanan siber melalui praktik langsung dalam lingkungan laboratorium yang aman.
+        </p>
+        <button class="cta" id="start-learning" type="button">Start Learning</button>
+      </div>
+    </section>
+
+    <!-- === Modules Page (Pilihan Utama) === -->
+    <section class="modules view" id="view-modules" aria-labelledby="modules-title" hidden>
+      <div class="modules-intro">
+        <p>Silahkan lanjutkan sesuai dengan minat anda!</p>
+      </div>
+
+      <div class="module-grid" role="list">
+        <!-- Note: data-view points to the full view id — clicking navigates to that view -->
+        <div class="module-card" role="listitem" data-view="EROR" tabindex="0">
+          <div class="module-title">Keamanan Jaringan</div>
+        </div>
+
+        <div class="module-card" role="listitem" data-view="EROR" tabindex="0">
+          <div class="module-title">Digital Forensic</div>
+        </div>
+
+        <div class="module-card" role="listitem" data-view="view-web-pen" tabindex="0">
+          <div class="module-title">Web pentest</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === Web Pentest Page (Sidebar + Content) === -->
+    <section class="web-pen-view view" id="view-web-pen" hidden>
+      <div class="web-pen-layout">
+
+        <!-- Sidebar -->
+        <aside class="web-sidebar" aria-label="Web Penetrasi sidebar">
+          <div class="ws-header">Web Penetrasi</div>
+          <ul class="ws-nav" role="navigation" aria-label="Pilihan modul web">
+            <li><button class="ws-link" data-view="wp-home" type="button">Home</button></li>
+            <li><button class="ws-link" data-view="wp-sqli" type="button">Sql Injection</button></li>
+            <li><button class="ws-link" data-view="wp-xss" type="button">Xss</button></li>
+          </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <section class="web-main" role="main" aria-label="Web Penetrasi content">
+
+          <!-- WP Home (Intro) -->
+          <div class="wp-panel" id="wp-home">
+            <h2 class="wp-title">Web Penetrasi</h2>
+            <p class="wp-intro">Pilih latihan di samping untuk mulai praktik. Modul fokus: SQL Injection & XSS.</p>
+
+            <div class="wp-actions">
+              <button class="big-btn" data-target="wp-sqli" type="button">SQL Injection</button>
+              <button class="big-btn" data-target="wp-xss" type="button">Xss</button>
+            </div>
+          </div>
+
+          <!-- WP SQL Injection -->
+          <div class="wp-panel" id="wp-sqli" hidden>
+            <h2 class="wp-title">SQL Injection</h2>
+            <p>Latihan SQL Injection: simulasi form rentan, eksperimen payload, dan penjelasan mitigasi.</p>
+            <div class="wp-actions single">
+              <a class="action-link" href="modules/sqli.html" target="_blank" rel="noopener">Buka latihan SQL Injection (tab baru)</a>
+            </div>
+          </div>
+
+          <!-- WP XSS -->
+          <div class="wp-panel" id="wp-xss" hidden>
+            <h2 class="wp-title">XSS</h2>
+            <p>Latihan XSS: reflected & stored XSS simulasi. Coba payload di halaman latihan.</p>
+            <div class="wp-actions single">
+              <a class="action-link" href="modules/xss.html" target="_blank" rel="noopener">Buka latihan XSS (tab baru)</a>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <small>Lab Pentest • Hanya untuk tujuan edukasi</small>
+  </footer>
+
+  <!-- Scripts -->
+  <!--
+    Pastikan file assets/main.js sudah berisi logika navigasi view-based
+    (versi yang saya kirim sebelumnya). File ini mengandalkan id view-home, view-modules, view-web-pen.
+  -->
+  <script src="assets/main.js"></script>
+</body>
+</html>
